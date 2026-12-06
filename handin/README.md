@@ -40,7 +40,7 @@ trial sets the user attributes `node` and `pbs_job`.
 ## Commands run (on the frontend, in `~/MLR-metacentrum-starter/handin`)
 
 ```bash
-bash submit_workers.sh 16        # 16 workers; then more once other jobs ended
+bash submit_workers.sh 16        # 16 workers at once (BUDGET 480 s each)
 python3 ../check_study.py study/journal.log     # watched once a minute
 qsub refit.pbs                   # after the workers ended -> predictions.csv
 ```
