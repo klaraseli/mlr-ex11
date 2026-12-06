@@ -1,0 +1,17 @@
+job 26334115.pbs-m1.metacentrum.cz on elmo2-1.hw.elixir-czech.cz, index 0, scratch /scratch/local/klara257041/job_26334115.pbs-m1
+container /cvmfs/singularity.metacentrum.cz/NGC/PyTorch:26.06-py3.SIF (CPU only)
+node elmo2-1.hw.elixir-czech.cz | torch 2.13.0a0+8145d630e8.nv26.06 | device cpu
+  epoch    train loss    val accuracy
+-------  ------------  --------------
+     50        0.4302          0.8133
+    100        0.2211          0.8889
+    150        0.209           0.8911
+    200        0.2064          0.8911
+    250        0.2045          0.8867
+    300        0.2033          0.8933
+{"index": 0, "hidden": 4, "val_accuracy": 0.8933, "train_seconds": 0.47, "device": "cpu", "node": "elmo2-1.hw.elixir-czech.cz", "pbs_job": "26334115.pbs-m1.metacentrum.cz"}
+results in /storage/brno2/home/klara257041/MLR-metacentrum-starter/04_container_job/results/26334115
+
+**********************************************************************************************************
+
+The SCRATCHes have been SUCCESSFULLY cleaned...

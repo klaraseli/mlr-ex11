@@ -1,0 +1,22 @@
+job 26333997.pbs-m1.metacentrum.cz on elmo2-1.hw.elixir-czech.cz, scratch /scratch/local/klara257041/job_26333997.pbs-m1, started Sun Dec  6 15:36:01 CET 2026
+1,000,000,000 samples on elmo2-1.hw.elixir-czech.cz
+ 10 % done after   39.3 s  (2.55 M samples/s)  pi ~ 3.141307
+ 20 % done after   78.2 s  (2.56 M samples/s)  pi ~ 3.141331
+ 30 % done after  117.1 s  (2.56 M samples/s)  pi ~ 3.141406
+ 40 % done after  156.0 s  (2.56 M samples/s)  pi ~ 3.141416
+ 50 % done after  194.9 s  (2.56 M samples/s)  pi ~ 3.141434
+ 60 % done after  233.9 s  (2.57 M samples/s)  pi ~ 3.141488
+ 70 % done after  272.8 s  (2.57 M samples/s)  pi ~ 3.141524
+ 80 % done after  311.7 s  (2.57 M samples/s)  pi ~ 3.141540
+ 90 % done after  350.8 s  (2.57 M samples/s)  pi ~ 3.141550
+100 % done after  389.8 s  (2.57 M samples/s)  pi ~ 3.141555
+pi estimate  3.14155500
+error        3.76e-05
+samples      1,000,000,000
+run time     389.8 s
+node         elmo2-1.hw.elixir-czech.cz
+finished Sun Dec  6 15:42:31 CET 2026
+
+**********************************************************************************************************
+
+The SCRATCHes have been SUCCESSFULLY cleaned...

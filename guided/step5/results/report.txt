@@ -1,0 +1,17 @@
+RBF SVM, C=10.0, gamma=0.1, trained on 1350 trips on elmo4-2.hw.elixir-czech.cz (PBS job 26347686.pbs-m1.metacentrum.cz)
+
+5-fold CV accuracy on the training trips: 0.9289 +- 0.0100
+accuracy on the 450 test trips: 0.9356
+
+confusion matrix of the test trips (rows: true 0/1, columns: predicted 0/1)
+[[268   8]
+ [ 21 153]]
+
+              precision    recall  f1-score   support
+
+           0      0.927     0.971     0.949       276
+           1      0.950     0.879     0.913       174
+
+    accuracy                          0.936       450
+   macro avg      0.939     0.925     0.931       450
+weighted avg      0.936     0.936     0.935       450

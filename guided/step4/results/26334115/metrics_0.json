@@ -1,0 +1,9 @@
+{
+  "index": 0,
+  "hidden": 4,
+  "val_accuracy": 0.8933,
+  "train_seconds": 0.47,
+  "device": "cpu",
+  "node": "elmo2-1.hw.elixir-czech.cz",
+  "pbs_job": "26334115.pbs-m1.metacentrum.cz"
+}

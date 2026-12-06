@@ -1,0 +1,21 @@
+job 26347686.pbs-m1.metacentrum.cz on elmo4-2.hw.elixir-czech.cz, started Sun Dec  6 22:57:54 CET 2026
+environment ready 22:58:02: Python 3.12.16, uv 0.13.13 (x86_64-unknown-linux-gnu)
+{
+  "model": "RBF SVM",
+  "C": 10.0,
+  "gamma": 0.1,
+  "cv_accuracy_mean": 0.9289,
+  "cv_accuracy_std": 0.01,
+  "test_accuracy": 0.9356,
+  "n_train": 1350,
+  "n_test": 450,
+  "node": "elmo4-2.hw.elixir-czech.cz",
+  "pbs_job": "26347686.pbs-m1.metacentrum.cz",
+  "seconds": 0.7
+}
+written results/metrics.json and results/report.txt
+finished Sun Dec  6 22:58:15 CET 2026, exit status 0
+
+**********************************************************************************************************
+
+The SCRATCHes have been SUCCESSFULLY cleaned...

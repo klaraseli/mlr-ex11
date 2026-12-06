@@ -1,0 +1,5 @@
+pi estimate  3.14116780
+error        4.25e-04
+samples      20,000,000
+run time     7.6 s
+node         elmo2-1.hw.elixir-czech.cz

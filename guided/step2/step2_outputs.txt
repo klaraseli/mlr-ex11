@@ -1,0 +1,54 @@
+tarkil16.grid.cesnet.cz
+26206916.pbs-m1.metacentrum.cz
+/scratch/local/klara257041/job_26206916.pbs-m1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/md2        7.1T  300G  6.8T   5% /scratch/local
+1
+1
+48
+               total        used        free      shared  buff/cache   available
+Mem:             125          15           6           0         105         110
+Swap:             15           0          15
+    exec_host = tarkil16/4*2
+    exec_host2 = tarkil16.grid.cesnet.cz:15002/4*2
+    Resource_List.mem = 2gb
+    Resource_List.mpiprocs = 2
+    Resource_List.ncpus = 2
+    Resource_List.ngpus = 0
+    Resource_List.nodect = 1
+    Resource_List.place = free
+    Resource_List.scratch_local = 1gb
+    Resource_List.select = 1:ncpus=2:mem=2gb:scratch_local=1gb:mpiprocs=2:ompth
+    Resource_List.soft_walltime = 00:15:00
+    Resource_List.walltime = 00:15:00
+JupyterLabPyTorch_Job.sh
+PyTorch:20.09-py3.SIF
+PyTorch:20.12-py3.SIF
+PyTorch:21.02-py3.SIF
+PyTorch:21.03-py3.SIF
+PyTorch:21.04-py3.SIF
+PyTorch:21.05-py3.SIF
+PyTorch:21.08-py3.SIF
+PyTorch:21.09-py3.SIF
+PyTorch:21.11-py3.SIF
+PyTorch:21.12-py3.SIF
+PyTorch:22.01-py3.SIF
+PyTorch:22.02-py3.SIF
+PyTorch:22.04-py3.SIF
+PyTorch:22.08-py3.SIF
+PyTorch:22.10-py3.SIF
+PyTorch:22.12-py3.SIF
+PyTorch:23.02-py3.SIF
+PyTorch:23.03-py3.SIF
+PyTorch:23.05-py3.SIF
+PyTorch:23.08-py3.SIF
+PyTorch:23.11-py3.SIF
+PyTorch:24.04-py3.SIF
+PyTorch:24.10-py3.SIF
+PyTorch:25.02-py3.SIF
+PyTorch:25.10-py3.SIF
+PyTorch:26.02-py3.SIF
+PyTorch:26.06-py3.SIF
+opencv-NGC-PyTorch21.02.SIF
+opencv-NGC-PyTorch21.03.SIF
+opencv-NGC-PyTorch21.04.SIF
