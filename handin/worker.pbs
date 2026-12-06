@@ -1,0 +1,40 @@
+#!/bin/bash
+# One worker of the shared Optuna study (submitted ~20 times by submit_workers.sh).
+# Tunes for BUDGET seconds (default 480), writing trials to ../handin/study/journal.log
+# on the home storage, which all workers share. Walltime = budget + ~10 min.
+#
+#   qsub worker.pbs                      (from this folder, the handin/ folder)
+#   qsub -v "BUDGET=300" worker.pbs      another time budget
+
+#PBS -N ex11_worker
+#PBS -l select=1:ncpus=2:mem=4gb:scratch_local=4gb
+#PBS -l walltime=0:20:00
+
+BUDGET="${BUDGET:-480}"
+trap 'clean_scratch' EXIT
+trap 'exit 143' TERM
+test -n "$SCRATCHDIR" || { echo >&2 "SCRATCHDIR is not set"; exit 1; }
+export TMPDIR="$SCRATCHDIR"
+export OMP_NUM_THREADS="${PBS_NUM_PPN:-2}"
+echo "job $PBS_JOBID on $(hostname -f), budget ${BUDGET}s, started $(date)"
+timeout -s KILL 60 ls "$PBS_O_WORKDIR" > /dev/null 2>&1 \
+    || { echo >&2 "$(hostname -f) cannot read $PBS_O_WORKDIR: resubmit"; exit 4; }
+
+mkdir -p "$SCRATCHDIR/code" "$PBS_O_WORKDIR/study"
+cp "$PBS_O_WORKDIR"/pipeline.py "$PBS_O_WORKDIR"/worker.py "$PBS_O_WORKDIR"/requirements.txt \
+   "$PBS_O_WORKDIR/../data/ex11_jobs_train.csv.gz" "$SCRATCHDIR/code/" || { echo >&2 "copy in failed"; exit 2; }
+cd "$SCRATCHDIR/code" || exit 2
+
+export UV_UNMANAGED_INSTALL="$SCRATCHDIR/uv" UV_CACHE_DIR="$SCRATCHDIR/uv_cache" UV_PYTHON_INSTALL_DIR="$SCRATCHDIR/uv_python"
+export PATH="$SCRATCHDIR/uv:$PATH"
+curl -LsSf https://astral.sh/uv/install.sh | sh > /dev/null 2>&1 || { echo >&2 "uv install failed"; exit 3; }
+uv venv --quiet --python 3.12 "$SCRATCHDIR/venv" \
+    && uv pip install --quiet --python "$SCRATCHDIR/venv/bin/python" -r requirements.txt \
+    || { echo >&2 "environment failed"; exit 3; }
+echo "environment ready $(date +%T)"
+
+# The journal stays on the home storage: all workers write to the same file.
+"$SCRATCHDIR/venv/bin/python" worker.py "$PBS_O_WORKDIR/study/journal.log" ex11_jobs_train.csv.gz "$BUDGET"
+status=$?
+echo "finished $(date), exit status $status"
+exit $status

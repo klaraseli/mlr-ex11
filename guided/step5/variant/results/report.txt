@@ -1,0 +1,27 @@
+e-bike data, 1350 training / 450 test trips, on elmo4-2.hw.elixir-czech.cz (PBS job 26347697.pbs-m1.metacentrum.cz)
+
+model                               CV accuracy  test accuracy
+RBF SVM (C=10, gamma=0.1)      0.9289 +- 0.0100         0.9356
+logistic regression (C=1)      0.9319 +- 0.0138         0.9333
+random forest (300 trees)      0.9081 +- 0.0086         0.8978
+kNN (k=15)                     0.8496 +- 0.0069         0.8511
+
+RBF SVM (C=10, gamma=0.1)
+  CV 0.9289 +- 0.0100, test 0.9356
+  confusion matrix (rows true 0/1, columns predicted 0/1)
+  [[268, 8], [21, 153]]
+
+logistic regression (C=1)
+  CV 0.9319 +- 0.0138, test 0.9333
+  confusion matrix (rows true 0/1, columns predicted 0/1)
+  [[264, 12], [18, 156]]
+
+random forest (300 trees)
+  CV 0.9081 +- 0.0086, test 0.8978
+  confusion matrix (rows true 0/1, columns predicted 0/1)
+  [[256, 20], [26, 148]]
+
+kNN (k=15)
+  CV 0.8496 +- 0.0069, test 0.8511
+  confusion matrix (rows true 0/1, columns predicted 0/1)
+  [[269, 7], [60, 114]]

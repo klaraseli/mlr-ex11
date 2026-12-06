@@ -1,0 +1,40 @@
+#!/bin/bash
+# Step 5 variant: the step 5 job (05_agent_job) moved into NVIDIA's PyTorch
+# container of step 4, training four models (SVM, logistic regression, random
+# forest, kNN) instead of one. The environment is the container's Python plus
+# what requirements.txt adds (pip --user into the scratch), not uv.
+#
+#   qsub job.pbs           submit (in this folder); results land in results/
+
+#PBS -N agent_variant
+#PBS -l select=1:ncpus=2:mem=4gb:scratch_local=4gb
+#PBS -l walltime=0:20:00
+
+trap 'clean_scratch' EXIT
+trap 'exit 143' TERM
+test -n "$SCRATCHDIR" || { echo >&2 "SCRATCHDIR is not set - did you ask for scratch_local?"; exit 1; }
+export TMPDIR="$SCRATCHDIR"
+export OMP_NUM_THREADS="${PBS_NUM_PPN:-2}"    # use only the cores we asked for
+echo "job $PBS_JOBID on $(hostname -f), scratch $SCRATCHDIR, started $(date)"
+
+# --- 1. copy in: the code (this folder) and the data (../data) ----------------
+mkdir -p "$SCRATCHDIR/code"
+cp "$PBS_O_WORKDIR"/train.py "$PBS_O_WORKDIR"/run_in_container.sh "$PBS_O_WORKDIR"/requirements.txt \
+   "$PBS_O_WORKDIR"/../data/ebikes.csv "$SCRATCHDIR/code/" || { echo >&2 "copy in failed"; exit 2; }
+cd "$SCRATCHDIR/code" || exit 2
+
+# --- 2. compute inside the newest PyTorch container (as in step 4) -------------
+ls /cvmfs/singularity.metacentrum.cz > /dev/null      # wakes up the automount of /cvmfs
+IMAGE=$(ls -d /cvmfs/singularity.metacentrum.cz/NGC/PyTorch:[0-9][0-9].[0-9][0-9]-py3.SIF 2>/dev/null | sort -V | tail -1)
+test -f "$IMAGE" || { echo >&2 "no PyTorch image found; see: ls /cvmfs/singularity.metacentrum.cz/NGC"; exit 3; }
+echo "container $IMAGE (CPU only)"
+singularity exec -B "$SCRATCHDIR" "$IMAGE" bash run_in_container.sh train.py ebikes.csv results
+status=$?
+
+# --- 3. copy the results back ------------------------------------------------
+mkdir -p "$PBS_O_WORKDIR/results"
+cp results/* "$PBS_O_WORKDIR/results/" \
+    || { echo >&2 "copy back failed, scratch kept: $(hostname -f):$SCRATCHDIR"; export CLEAN_SCRATCH=false; }
+
+echo "finished $(date), exit status $status"
+exit $status

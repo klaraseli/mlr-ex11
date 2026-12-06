@@ -1,0 +1,36 @@
+#!/bin/bash
+# Refit the best pipeline of the study on all training jobs; writes predictions.csv here.
+#
+#   qsub refit.pbs                       (from the handin/ folder, after the workers ended)
+
+#PBS -N ex11_refit
+#PBS -l select=1:ncpus=2:mem=8gb:scratch_local=4gb
+#PBS -l walltime=0:30:00
+
+trap 'clean_scratch' EXIT
+trap 'exit 143' TERM
+test -n "$SCRATCHDIR" || { echo >&2 "SCRATCHDIR is not set"; exit 1; }
+export TMPDIR="$SCRATCHDIR"
+export OMP_NUM_THREADS="${PBS_NUM_PPN:-2}"
+echo "job $PBS_JOBID on $(hostname -f), started $(date)"
+
+mkdir -p "$SCRATCHDIR/code/study"
+cp "$PBS_O_WORKDIR"/pipeline.py "$PBS_O_WORKDIR"/refit.py "$PBS_O_WORKDIR"/requirements.txt \
+   "$PBS_O_WORKDIR/../data/ex11_jobs_train.csv.gz" "$PBS_O_WORKDIR/../data/ex11_jobs_test.csv.gz" \
+   "$SCRATCHDIR/code/" || { echo >&2 "copy in failed"; exit 2; }
+cp "$PBS_O_WORKDIR/study/journal.log" "$SCRATCHDIR/code/study/" || { echo >&2 "no journal"; exit 2; }
+cd "$SCRATCHDIR/code" || exit 2
+
+export UV_UNMANAGED_INSTALL="$SCRATCHDIR/uv" UV_CACHE_DIR="$SCRATCHDIR/uv_cache" UV_PYTHON_INSTALL_DIR="$SCRATCHDIR/uv_python"
+export PATH="$SCRATCHDIR/uv:$PATH"
+curl -LsSf https://astral.sh/uv/install.sh | sh > /dev/null 2>&1 || { echo >&2 "uv install failed"; exit 3; }
+uv venv --quiet --python 3.12 "$SCRATCHDIR/venv" \
+    && uv pip install --quiet --python "$SCRATCHDIR/venv/bin/python" -r requirements.txt \
+    || { echo >&2 "environment failed"; exit 3; }
+
+"$SCRATCHDIR/venv/bin/python" refit.py study/journal.log ex11_jobs_train.csv.gz ex11_jobs_test.csv.gz predictions.csv
+status=$?
+cp predictions.csv "$PBS_O_WORKDIR/" \
+    || { echo >&2 "copy back failed, scratch kept: $(hostname -f):$SCRATCHDIR"; export CLEAN_SCRATCH=false; }
+echo "finished $(date), exit status $status"
+exit $status

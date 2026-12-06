@@ -1,0 +1,4 @@
+optuna>=4.2
+scikit-learn
+pandas
+numpy

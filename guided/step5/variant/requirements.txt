@@ -1,0 +1,3 @@
+# Extra packages the PyTorch container may lack; installed by run_in_container.sh.
+scikit-learn
+pandas
