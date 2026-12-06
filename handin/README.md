@@ -50,3 +50,13 @@ Reproduce the predictions:
 ```bash
 python refit.py study/journal.log ../data/ex11_jobs_train.csv.gz ../data/ex11_jobs_test.csv.gz predictions.csv
 ```
+
+## Result
+
+- 298 complete trials (0 failed) from 16 PBS jobs on 10 machines, all running
+  at the same time (23:02-23:11 CET, 6 Dec 2026); `check_study.py` -> `OK (16)`.
+- Best trial 282, validation MAE (mean of Aug/Sep/Oct) **1.0582**: all feature
+  groups except `sys_` and `w24h_`; `learning_rate=0.111`, `max_iter=300`,
+  `max_leaf_nodes=126`, `min_samples_leaf=88`, `l2_regularization=0.114`.
+- Refit (job 26347894, 54 features, all 536,043 training rows) wrote
+  `predictions.csv` with 112,109 rows.
