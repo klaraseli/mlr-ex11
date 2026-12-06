@@ -1,0 +1,9 @@
+index,C,gamma,cv_accuracy_mean,cv_accuracy_std,node,pbs_job,seconds
+6,3,0.1,0.9309,0.011,alfrid1.meta.zcu.cz,26347707[6].pbs-m1.metacentrum.cz,0.4
+7,10,0.1,0.9284,0.0118,alfrid1.meta.zcu.cz,26347707[7].pbs-m1.metacentrum.cz,0.4
+5,1,0.1,0.9259,0.0095,alfrid1.meta.zcu.cz,26347707[5].pbs-m1.metacentrum.cz,0.4
+8,30,0.1,0.9202,0.0126,alfrid1.meta.zcu.cz,26347707[8].pbs-m1.metacentrum.cz,0.5
+4,0.3,0.1,0.92,0.0155,alfrid1.meta.zcu.cz,26347707[4].pbs-m1.metacentrum.cz,0.5
+3,0.1,0.1,0.898,0.0181,alfrid1.meta.zcu.cz,26347707[3].pbs-m1.metacentrum.cz,0.5
+2,0.03,0.1,0.7047,0.0155,alfrid1.meta.zcu.cz,26347707[2].pbs-m1.metacentrum.cz,0.6
+1,0.01,0.1,0.6126,0.0018,alfrid1.meta.zcu.cz,26347707[1].pbs-m1.metacentrum.cz,0.6

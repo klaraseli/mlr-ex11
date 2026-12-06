@@ -43,3 +43,28 @@ Outputs in `step2/step2_outputs.txt` (job 26206916, `qsub -I -l select=1:ncpus=2
    `resources_used.walltime = 00:06:31`, ended with `Exit_status = 0` and
    `finished Sun Dec 6 15:42:31`, and its error is `3.76e-05` (vs `1.28e-03`
    for 2 M samples).
+
+## Step 4: container job
+
+Job 26334115 ran `PyTorch:26.06-py3.SIF` on the CPU (`elmo2-1`): validation
+accuracy `0.8933` after 300 epochs (`step4/results/26334115/metrics_0.json`).
+
+## Step 5: first job via the agent
+
+Job 26347686 (RBF SVM, C=10, gamma=0.1, `uv` environment): CV accuracy
+`0.9289 +- 0.0100`, test accuracy `0.9356`.
+
+Variant (`step5/variant/`, job 26347697): the same job moved into the PyTorch
+container of step 4 (`pip --user` adds scikit-learn and pandas), with four models:
+
+| Model | CV accuracy | Test accuracy |
+| --- | --- | --- |
+| RBF SVM (C=10, gamma=0.1) | 0.9289 | 0.9356 |
+| logistic regression (C=1) | 0.9319 | 0.9333 |
+| random forest (300 trees) | 0.9081 | 0.8978 |
+| kNN (k=15) | 0.8496 | 0.8511 |
+
+## Step 6: job array
+
+`qsub -J 1-8 job.pbs` (array 26347707[]): best `C = 3`, CV accuracy `0.9309`;
+the smallest `C = 0.01` gives `0.6126` (`step6/results/summary.csv`).
